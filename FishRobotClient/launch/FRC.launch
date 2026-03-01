@@ -1,0 +1,18 @@
+<launch>
+    <!-- Launch main.py 主控程序节点 -->
+    <node pkg="FishRobotClient" type="main.py" name="main_node" output="screen"
+          launch-prefix='gnome-terminal --title "【机器鱼ROS端】主控显示终端" -- bash -c "rosrun FishRobotClient main.py; exec bash"' />
+
+    <!-- Launch ZLMediaKitStreamer.py 视频RTSP退流节点 -->
+    <node pkg="FishRobotClient" type="ZLMediaKitStreamer.py" name="ZLMediaKit_node" output="screen"
+          launch-prefix='gnome-terminal --title "【机器鱼ROS端】视频上传显示终端" -- bash -c "rosrun FishRobotClient ZLMediaKitStreamer.py; exec bash"'>
+        <param name="server_ip"    value="47.95.5.98" />
+        <param name="stream_name"  value="test"        />
+        <param name="server_port"  value="554"         />
+        <param name="image_width"  value="640"         />
+        <param name="image_height" value="480"         />
+        <param name="fps"          value="30"          />
+        <param name="bitrate"      value="1000k"       />
+    </node>
+</launch>
+
